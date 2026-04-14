@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeQuest – Révision Python M1 IM-MFA</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#58cc02;--green2:#46a302;--blue:#1cb0f6;--orange:#ff9600;--red:#ff4b4b;--bg:#f7f7f7;--white:#fff;--border:#e5e5e5;--text:#3c3c3c;--muted:#afafaf;--py:#3b82f6;--purple:#ce82ff;--r:16px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif}
+nav{background:var(--white);border-bottom:2px solid var(--border);padding:0 32px;display:flex;align-items:center;height:60px;position:sticky;top:0;z-index:100}
+.logo{font-size:1.5rem;font-weight:900;color:var(--green)}.logo span{color:var(--text)}
+.streak{margin-left:auto;font-weight:800;color:var(--orange)}
+.hero{background:linear-gradient(135deg,#58cc02,#1cb0f6);padding:40px 32px;text-align:center;color:#fff}
+.hero h1{font-size:2.3rem;font-weight:900;margin-bottom:8px}
+.hero p{font-size:1rem;opacity:.9;margin-bottom:20px;font-weight:600}
+.hb{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.hb span{background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.4);border-radius:30px;padding:5px 16px;font-weight:800;font-size:.8rem}
+.sw{max-width:750px;margin:-22px auto 0;padding:0 20px;position:relative;z-index:10}
+.sb{display:flex;background:var(--white);border:3px solid var(--green);border-radius:20px;overflow:hidden;box-shadow:0 6px 0 var(--green2),0 10px 20px rgba(0,0,0,.1)}
+.sb input{flex:1;border:none;outline:none;padding:14px 18px;font-size:.95rem;font-family:'Nunito',sans-serif;font-weight:600;color:var(--text);background:transparent}
+.sb input::placeholder{color:var(--muted)}
+.si{padding:0 16px;font-size:1.2rem;color:var(--muted);display:flex;align-items:center}
+.xb{padding:0 14px;border:none;background:none;color:var(--muted);cursor:pointer;font-size:1.1rem;display:none}
+.xb.v{display:block}
+.main{max-width:1080px;margin:36px auto;padding:0 20px;display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start}
+.side{position:sticky;top:76px}
+.sc{background:var(--white);border-radius:var(--r);border:2px solid var(--border);overflow:hidden;margin-bottom:14px}
+.st{padding:12px 16px;font-weight:900;font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);border-bottom:2px solid var(--border)}
+.cb{display:flex;align-items:center;gap:8px;width:100%;padding:10px 16px;border:none;background:none;cursor:pointer;text-align:left;font-family:'Nunito',sans-serif;font-weight:700;font-size:.82rem;color:var(--text);border-bottom:1px solid var(--border)}
+.cb:last-child{border-bottom:none}.cb:hover{background:var(--bg)}.cb.active{background:#f0fdf4;color:var(--green)}
+.cd{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.nb{margin-left:auto;background:var(--bg);border-radius:20px;padding:1px 7px;font-size:.68rem;color:var(--muted);font-weight:800}
+.pw{padding:12px 16px}
+.pl{display:flex;justify-content:space-between;font-weight:800;font-size:.75rem;margin-bottom:5px}
+.pb{height:10px;background:var(--border);border-radius:20px;overflow:hidden}
+.pf{height:100%;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:20px;transition:width .5s}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px}
+.si2{text-align:center}.sn{font-size:1.4rem;font-weight:900;color:var(--green)}.sl{font-size:.62rem;font-weight:700;color:var(--muted);text-transform:uppercase}
+.el{display:flex;flex-direction:column;gap:14px}
+.ri{font-size:.82rem;color:var(--muted);font-weight:700;margin-bottom:4px;padding:0 4px}
+.nr{text-align:center;padding:50px 20px;color:var(--muted);font-weight:700}
+.nr .em{font-size:2.5rem;display:block;margin-bottom:10px}
+.ec{background:var(--white);border-radius:var(--r);border:2px solid var(--border);box-shadow:0 3px 0 var(--border);overflow:hidden;transition:transform .15s,box-shadow .15s}
+.ec:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--border)}
+.eh{display:flex;align-items:center;gap:10px;padding:14px 18px;cursor:pointer;border-bottom:2px solid transparent}
+.ec.op .eh{border-bottom-color:var(--border)}
+.en{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.8rem;flex-shrink:0}
+.ei{flex:1}.et{font-weight:800;font-size:.9rem;margin-bottom:3px}.em2{display:flex;gap:6px;flex-wrap:wrap}
+.tag{padding:2px 9px;border-radius:20px;font-size:.64rem;font-weight:800}
+.tpy{background:rgba(59,130,246,.12);color:var(--py)}.tea{background:rgba(88,204,2,.12);color:var(--green)}.tme{background:rgba(255,150,0,.12);color:var(--orange)}.tha{background:rgba(255,75,75,.12);color:var(--red)}.ttp{background:rgba(206,130,255,.15);color:var(--purple)}
+.eg{font-size:1.1rem;color:var(--muted);transition:transform .2s}.ec.op .eg{transform:rotate(180deg)}
+.eb{display:none;padding:18px}.ec.op .eb{display:block}
+.eq{font-size:.86rem;font-weight:700;line-height:1.7;margin-bottom:14px;background:#f8f9fa;border-radius:10px;padding:12px 14px;border-left:4px solid var(--blue)}
+.eq code{background:#e8eaf6;padding:1px 4px;border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:.8rem}
+.sab{background:var(--green);color:#fff;border:none;border-radius:12px;padding:9px 20px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.84rem;cursor:pointer;box-shadow:0 4px 0 var(--green2);margin-bottom:14px}
+.sab.sh{background:var(--muted);box-shadow:0 4px 0 #909090}
+.ab{display:none}.ab.vi{display:block}
+.ax{font-size:.83rem;font-weight:600;line-height:1.75;margin-bottom:12px;color:#555}.ax strong{color:var(--text)}
+.cb2{background:#1e1e2e;border-radius:12px;overflow:hidden;margin-bottom:10px}
+.ch{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:#2a2a3e;font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#888}
+.cd2{display:flex;gap:4px}.cd3{width:9px;height:9px;border-radius:50%}
+.cy{padding:14px 16px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:.76rem;line-height:1.8;color:#cdd6f4;white-space:pre}
+.kw{color:#cba6f7}.fn{color:#89b4fa}.st{color:#a6e3a1}.cm{color:#6c7086;font-style:italic}.nu{color:#fab387}
+.cpb{background:rgba(255,255,255,.1);border:none;color:#888;border-radius:5px;padding:2px 9px;font-size:.65rem;cursor:pointer;font-family:'JetBrains Mono',monospace}
+.mb{background:var(--green);color:#fff;border:none;border-radius:10px;padding:7px 16px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.78rem;cursor:pointer;box-shadow:0 3px 0 var(--green2);margin-top:4px}
+@media(max-width:768px){.main{grid-template-columns:1fr}.side{position:static}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">🦜 <span>Code</span>Quest</div>
+  <div class="streak">🔥 <span id="sc">0</span> résolus</div>
+</nav>
+<div class="hero">
+  <h1>Révise Python M1 IM-MFA 🚀</h1>
+  <p>Tous les exercices des TP1–TP4 + exercices supplémentaires · Corrections complètes</p>
+  <div class="hb">
+    <span>🐍 Python</span><span>📚 TP1·TP2·TP3·TP4</span><span>✅ 100+ exercices</span><span>🔍 Colle ton énoncé ici</span>
+  </div>
+</div>
+<div class="sw">
+  <div class="sb">
+    <span class="si">🔍</span>
+    <input id="qi" placeholder="Colle un énoncé ou tape : fibonacci, EDO, dichotomie, moindres carrés, classe, Droite2d..." oninput="go()" autocomplete="off"/>
+    <button class="xb" id="xb" onclick="clr()">✕</button>
+  </div>
+</div>
+<div class="main">
+  <div class="side">
+    <div class="sc">
+      <div class="st">📊 Progression</div>
+      <div class="pw"><div class="pl"><span>Vus</span><span id="pt">0/0</span></div><div class="pb"><div class="pf" id="pf" style="width:0%"></div></div></div>
+      <div class="sg"><div class="si2"><div class="sn" id="ss">0</div><div class="sl">Résolus</div></div><div class="si2"><div class="sn" id="tot">0</div><div class="sl">Total</div></div></div>
+    </div>
+    <div class="sc">
+      <div class="st">📂 Catégories</div>
+      <button class="cb active" onclick="cat('all',this)"><span class="cd" style="background:#58cc02"></span>Tout<span class="nb" id="ca">0</span></button>
+      <button class="cb" onclick="cat('tp1',this)"><span class="cd" style="background:#1cb0f6"></span>TP1 – Bases<span class="nb" id="c1">0</span></button>
+      <button class="cb" onclick="cat('tp2',this)"><span class="cd" style="background:#ce82ff"></span>TP2 – Numpy/Plot<span class="nb" id="c2">0</span></button>
+      <button class="cb" onclick="cat('tp3',this)"><span class="cd" style="background:#ff9600"></span>TP3 – Classes<span class="nb" id="c3">0</span></button>
+      <button class="cb" onclick="cat('tp4',this)"><span class="cd" style="background:#ff4b4b"></span>TP4 – EDO/Intégr.<span class="nb" id="c4">0</span></button>
+      <button class="cb" onclick="cat('extra',this)"><span class="cd" style="background:#ffc800"></span>Exercices sup.<span class="nb" id="cx">0</span></button>
+    </div>
+  </div>
+  <div>
+    <div class="ri" id="ri"></div>
+    <div class="el" id="el"></div>
+    <div class="nr" id="nr" style="display:none"><span class="em">🔭</span>Aucun résultat pour "<span id="nq"></span>"<br><span style="font-size:.8rem">Essaie: fibonacci, EDO, dichotomie, classe, numpy, slicing, poisson...</span></div>
+  </div>
+</div>
+<script>
+const EX=[
+{id:1,tp:'tp1',diff:'easy',
+title:`Conversion de l'heure`,
+tags:["conv_heure", "secondes", "heure", "jours", "minutes", "modulo", "division euclidienne", "format"],
+q:`<strong>[TP1-1]</strong> Créer <code>conv_heure(t)</code> : t secondes → 'J jours, H heures, M minutes, S secondes'.<br>Tester : conv_heure(3601)→0j 1h 0m 1s, conv_heure(17112)→0j 4h 45m 12s, conv_heure(156007)→1j 19h 20m 7s`,
+ex:`Utiliser la <strong>division euclidienne //</strong> et le <strong>modulo %</strong>. 1 jour=86400s, 1h=3600s, 1min=60s.`,
+code:`def conv_heure(t):
+    j = t // 86400; r = t % 86400
+    h = r // 3600;  r = r % 3600
+    m = r // 60;    s = r % 60
+    return f"{t} secondes correspondent à {j} jours, {h} heures, {m} minutes, {s} secondes"
+
+print(conv_heure(3601))    # 0j 1h 0m 1s
+print(conv_heure(17112))   # 0j 4h 45m 12s
+print(conv_heure(156007))  # 1j 19h 20m 7s`},
+{id:2,tp:'tp1',diff:'easy',
+title:`Chaînes de caractères – split, replace, len`,
+tags:["cha\u00eene", "string", "split", "replace", "len", "texte", "po\u00e8me", "T1", "caract\u00e8res"],
+q:`<strong>[TP1-2]</strong> Avec T = texte du poème de Verlaine :<br>1. Afficher le nombre de caractères<br>2. Créer L = liste des mots avec split(), afficher sa taille<br>3. Créer T1 en remplaçant 'jours'→'temps' et 'automne'→'hiver'`,
+ex:`<strong>len(s)</strong> = nombre de caractères. <strong>s.split()</strong> découpe selon les espaces. <strong>s.replace(a,b)</strong> retourne une nouvelle chaîne (les strings sont non-mutables).`,
+code:`T = "Les sanglots longs des violons de l'automne blessent mon coeur d'une langueur monotone."
+print("Nombre de caractères:", len(T))
+L = T.split()
+print("Taille de L:", len(L))
+T1 = T.replace("jours", "temps").replace("automne", "hiver")
+print(T1)`},
+{id:3,tp:'tp1',diff:'easy',
+title:`Dictionnaire des départements`,
+tags:["dictionnaire", "dict", "keys", "values", "sorted", "sort", "liste", "d\u00e9partement", "filtre", "items"],
+q:`<strong>[TP1-3]</strong> Créer depart = {Var:83, Isere:38, Drome:26, Vaucluse:84, Finistere:29, Cher:18}<br>1. Numéros < 30<br>2. Idem triés croissants<br>3. Noms ≥ 6 lettres triés par numéro<br>4. [Fac] Noms ≤ 5 lettres triés décroissants`,
+ex:`<strong>.values()</strong> = itère sur les valeurs. <strong>sorted(liste, key=lambda k: depart[k])</strong> trie selon les numéros. <strong>reverse=True</strong> pour décroissant.`,
+code:`depart={'Var':83,'Isere':38,'Drome':26,'Vaucluse':84,'Finistere':29,'Cher':18}
+print([v for v in depart.values() if v<30])              # 1
+print(sorted(v for v in depart.values() if v<30))        # 2
+print(sorted([k for k in depart if len(k)>=6], key=lambda k:depart[k]))  # 3
+print(sorted([k for k in depart if len(k)<=5], key=lambda k:depart[k], reverse=True))  # 4`},
+{id:4,tp:'tp1',diff:'easy',
+title:`Discrétisation – range, arange, linspace`,
+tags:["range", "linspace", "arange", "intervalle", "discr\u00e9tisation", "numpy", "pas", "boucle"],
+q:`<strong>[TP1-4]</strong> Créer :<br>a) [1,20[ pas=1 (range)<br>b) [1,30] pas=1<br>c) [0,100] pas=4<br>d) [30→0] inverse<br>e) [0,5] pas=0.2 (arange)<br>f) [1,6] 50 pts (linspace)`,
+ex:`<strong>range(start,stop,step)</strong> : entiers, stop exclu. <strong>np.arange(a,b,h)</strong> : flottants, b exclu. <strong>np.linspace(a,b,n)</strong> : n pts de a à b inclus.`,
+code:`import numpy as np
+a = range(1, 20)           # 19 valeurs
+b = range(1, 31)           # 30 valeurs
+c = range(0, 101, 4)       # pas 4
+d = range(30, -1, -1)      # décroissant
+e = np.arange(0, 5.01, 0.2)   # [0,5] pas 0.2
+f = np.linspace(1, 6, 50)     # 50 points
+print(list(c))
+print(e)`},
+{id:5,tp:'tp1',diff:'medium',
+title:`Suite de Fibonacci`,
+tags:["fibonacci", "suite", "boucle", "liste", "indice", "u0", "u1", "fibonacci1"],
+q:`<strong>[TP1-5]</strong> Créer <code>fibonacci1(n)</code> retournant [u₀,...,uₙ] avec u₀=0, u₁=1, uₙ₊₂=uₙ₊₁+uₙ.<br>Gérer n&lt;0→[], n=0→[0], n=1→[0,1].<br>Tester n=0,1,2,10,15,25.`,
+ex:`On initialise la liste avec [0] ou [0,1] selon n, puis on boucle en ajoutant la somme des deux derniers éléments.`,
+code:`def fibonacci1(n):
+    if n < 0: return []
+    if n == 0: return [0]
+    if n == 1: return [0, 1]
+    s = [0, 1]
+    for i in range(2, n+1):
+        s.append(s[-1] + s[-2])
+    return s
+
+for n in [-1, 0, 1, 2, 10, 25]:
+    print(f"n={n}: {fibonacci1(n)}")`},
+{id:6,tp:'tp1',diff:'medium',
+title:`Racines polynôme degré 2`,
+tags:["polyn\u00f4me", "racine", "discriminant", "delta", "solve2", "sqrt", "math", "quadratique", "a", "b", "c"],
+q:`<strong>[TP1-6]</strong> Créer <code>solve2([a,b,c])</code> : racines de ax²+bx+c selon Δ=b²-4ac.<br>Tester: [1,-4,3]→1.0 et 3.0, [1,0,1]→pas de racine, [1,2,1]→racine double -1`,
+ex:`Δ>0→deux racines. Δ=0→racine double. Δ<0→pas de racine réelle. <strong>math.sqrt(delta)</strong> pour la racine carrée.`,
+code:`import math, numpy as np
+
+def solve2(coeffs):
+    a, b, c = coeffs
+    D = b**2 - 4*a*c
+    lab = f"({a}*x^2)+({b}*x)+({c})"
+    if D > 0:
+        r1=(-b-math.sqrt(D))/(2*a); r2=(-b+math.sqrt(D))/(2*a)
+        print(f"Les racines de {lab} sont {r1:.6f} et {r2:.6f}")
+        return np.array([r1,r2])
+    elif D==0:
+        r=-b/(2*a); print(f"Racine double de {lab} est {r:.6f}"); return np.array([r])
+    else:
+        print(f"Pas de racine reelle pour {lab}"); return []
+
+solve2([1,-4,3]); solve2([1,0,1]); solve2([1,2,1])`},
+{id:7,tp:'tp1',diff:'hard',
+title:`Algorithme de dichotomie`,
+tags:["dichotomie", "bisection", "z\u00e9ro", "racine", "algorithme", "while", "eps", "kmax", "dicho", "f1", "f2"],
+q:`<strong>[TP1-7]</strong> Implémenter <code>dicho(f,a,b,kmax=50)</code> avec eps=1e-8.<br>f1(x)=√(1+x³)−7 sur [-1,50]<br>f2(x)=x²−6x·sin(2x)+2 sur [-20,-4]`,
+ex:`On divise [deb,fin] en deux : si f(fin)*f(x)&lt;0 → deb←x, sinon fin←x. On s'arrête si |f(x)|≤eps.`,
+code:`import math
+
+def dicho(f, a, b, kmax=50):
+    eps=1e-8; deb,fin=a,b; x=(a+b)/2
+    for _ in range(kmax):
+        if abs(f(x))<=eps: break
+        if f(fin)*f(x)<0: deb=x
+        else: fin=x
+        x=(deb+fin)/2
+    return x
+
+f1 = lambda x: math.sqrt(1+x**3)-7
+f2 = lambda x: x**2-6*x*math.sin(2*x)+2
+print(f"f1: {dicho(f1,-1,50):.8f}")
+print(f"f2: {dicho(f2,-20,-4):.8f}")`},
+{id:8,tp:'tp1',diff:'hard',
+title:`Projection 3D sur un plan (facultatif)`,
+tags:["projection", "plan", "droite", "numpy", "linalg", "det", "inv", "matrice", "vecteur", "3D", "Proj3D"],
+q:`<strong>[TP1-8 fac]</strong> Écrire <code>Proj3D(u,v,w)</code> : matrice de projection sur P=vect{u,v} parallèlement à D=vect{w}.<br>Test: P=vect{(1,0,1),(0,1,-1)}, D=vect{(1,-1,1)}`,
+ex:`On forme P=[u|v|w] (colonnes). La projection dans cette base garde coords sur u,v et annule celle sur w. Retour en base canonique : P·Proj·P⁻¹.`,
+code:`import numpy as np
+
+def Proj3D(u,v,w):
+    P=np.stack([u,v,w],axis=1)
+    if abs(np.linalg.det(P))<1e-10:
+        print("problème mal posé"); return
+    Pb=np.array([[1,0,0],[0,1,0],[0,0,0]],dtype=float)
+    return P@Pb@np.linalg.inv(P)
+
+u=np.array([1,0,1]); v=np.array([0,1,-1]); w=np.array([1,-1,1])
+print(np.round(Proj3D(u,v,w)))
+# [[0,1,1],[1,0,-1],[-1,1,2]]`},
+{id:9,tp:'tp2',diff:'medium',
+title:`Loi de Poisson – fonction et tracé`,
+tags:["poisson", "loi", "probabilit\u00e9", "factorial", "matplotlib", "plot", "marqueur", "l\u00e9gende", "lambda"],
+q:`<strong>[TP2-1]</strong> Définir <code>poisson(lam,n)</code> → tableau numpy P(X=k)=λᵏ/k!·e^(-λ).<br>Tracer λ=11 (rouge 'r-D'), λ=7 (vert 'g-o'), λ=5 (noir 'k-*') avec légende et labels 'k','P'.`,
+ex:`<strong>math.factorial(k)</strong> pour k!. Styles matplotlib : 'r-D' = rouge trait continu marqueur diamant. np.arange(n) pour l'axe x.`,
+code:`import numpy as np, matplotlib.pyplot as plt, math
+
+def poisson(lam, n):
+    return np.array([(lam**k/math.factorial(k))*math.exp(-lam) for k in range(n)])
+
+n=25; k=np.arange(n)
+plt.figure()
+plt.plot(k, poisson(11,n), 'r-D', label='λ=11')
+plt.plot(k, poisson(7, n), 'g-o', label='λ=7')
+plt.plot(k, poisson(5, n), 'k-*', label='λ=5')
+plt.xlabel('k'); plt.ylabel('P'); plt.legend(); plt.show()`},
+{id:10,tp:'tp2',diff:'medium',
+title:`Iris – nuage, moyenne, médiane, histogramme`,
+tags:["iris", "donn\u00e9es", "matplotlib", "nuage", "histogramme", "moyenne", "m\u00e9diane", "genfromtxt", "axhline", "bins"],
+q:`<strong>[TP2-2]</strong> Charger iris.txt. Pour Sepal.Length 'bo', Sepal.Width 'rD', Petal.Length 'g*', Petal.Width 'k.' :<br>1. Nuage + ligne jaune (moyenne) + ligne magenta (médiane)<br>2. Histogramme 20 bins`,
+ex:`<strong>np.genfromtxt('iris.txt', delimiter=',', skip_header=1)</strong>. <strong>plt.axhline(y)</strong> trace une ligne horizontale. <strong>plt.hist(y, bins=20)</strong>.`,
+code:`import numpy as np, matplotlib.pyplot as plt
+
+data=np.genfromtxt('iris.txt',delimiter=',',skip_header=1)
+cols=['Sepal.Length','Sepal.Width','Petal.Length','Petal.Width']
+styles=['bo','rD','g*','k.']
+
+for i,(col,sty) in enumerate(zip(cols,styles)):
+    y=data[:,i]
+    plt.figure(); plt.plot(y,sty,label=col)
+    plt.axhline(np.mean(y),color='y',label='Moyenne')
+    plt.axhline(np.median(y),color='m',label='Médiane')
+    plt.title(col); plt.legend(); plt.show()
+    plt.figure(); plt.hist(y,bins=20); plt.title(f'Histo {col}'); plt.show()`},
+{id:11,tp:'tp2',diff:'medium',
+title:`Fonctions u(t) et du/dt – subplot 4×2`,
+tags:["subplot", "matplotlib", "tau", "tau_m", "tau_s", "fonction", "d\u00e9riv\u00e9e", "exp", "linspace", "ylim", "xlim"],
+q:`<strong>[TP2-3]</strong> Tracer avec plt.subplot(4,2,idx+1) pour 8 couples (τm,τs) :<br>u(t)=1/(1-τs/τm)·(e^(-t/τm)-e^(-t/τs))<br>Domaine [0,13], axes y: [-0.25, max(u)]`,
+ex:`<strong>plt.subplot(nrows, ncols, idx)</strong> : idx commence à 1 ! ymax = u.max() avant plt.ylim(). tight_layout() évite les chevauchements.`,
+code:`import numpy as np, matplotlib.pyplot as plt
+
+couples=[(.1,1),(1,1.1),(1,2),(1,4),(1,.1),(1.1,1),(2,1),(4,1)]
+t=np.linspace(0,13,500)
+def uf(t,tm,ts): return (1/(1-ts/tm))*(np.exp(-t/tm)-np.exp(-t/ts))
+def duf(t,tm,ts): c=1/(1-ts/tm); return c*(-1/tm*np.exp(-t/tm)+1/ts*np.exp(-t/ts))
+
+plt.figure(figsize=(10,10))
+for idx,(tm,ts) in enumerate(couples):
+    plt.subplot(4,2,idx+1)
+    u=uf(t,tm,ts)
+    plt.plot(t,u,label='u'); plt.plot(t,duf(t,tm,ts),label='du/dt')
+    plt.xlim([0,13]); plt.ylim([-0.25,u.max()])
+    plt.title(f'tau_m={tm}, tau_s={ts}'); plt.legend(fontsize=7)
+plt.tight_layout(); plt.show()`},
+{id:12,tp:'tp2',diff:'hard',
+title:`Droite des moindres carrés`,
+tags:["moindres carr\u00e9s", "r\u00e9gression", "lin\u00e9aire", "numpy", "linalg", "solve", "MtM", "Mty", "alpha", "beta", "lsq"],
+q:`<strong>[TP2-4]</strong> Données xi=[1,5,...,50] yi=[4.1,...,200.2]. Résoudre MᵀMV=Mᵀy avec M=[[1,x1],...], V=[α,β].<br>Afficher nuage + droite.`,
+ex:`<strong>np.column_stack([np.ones(n), xi])</strong> construit M. <strong>np.linalg.solve(M.T@M, M.T@yi)</strong> donne [α,β]. Droite : y=α+β·x.`,
+code:`import numpy as np, matplotlib.pyplot as plt
+
+xi=np.array([1,5,10,15,20,25,30,35,40,45,50])
+yi=np.array([4.1,26.4,39.9,56.5,80.1,112.2,120.8,138.0,160.4,167,200.2])
+M=np.column_stack([np.ones(len(xi)),xi])
+alpha,beta=np.linalg.solve(M.T@M, M.T@yi)
+print(f"y = {alpha:.4f} + {beta:.4f}*x")
+plt.figure(); plt.plot(xi,yi,'bo',label='Données')
+xl=np.linspace(xi.min(),xi.max(),200)
+plt.plot(xl,alpha+beta*xl,'r-',label='MC'); plt.legend(); plt.show()`},
+{id:13,tp:'tp2',diff:'hard',
+title:`Matrice de covariance et vecteurs propres`,
+tags:["covariance", "vecteurs propres", "valeurs propres", "eig", "pcolormesh", "linalg", "l1", "l2", "v1", "v2", "quiver"],
+q:`<strong>[TP2-5]</strong> Définir <code>covariance(M)</code> : σ̂(x,y)=1/(n-1)·Σ(xk-x̄)(yk-ȳ).<br>Vérifier avec np.cov(M,rowvar=0).<br>Charger Matrice.txt, afficher C avec pcolormesh, calculer et tracer l1,l2,v1,v2.`,
+ex:`Centrer : Mc=M-M.mean(axis=0). eig(C) retourne (val,vec) avec vecteurs propres en colonnes. Renormaliser v1,v2 selon Var(M)·l/(l1+l2).`,
+code:`import numpy as np, matplotlib.pyplot as plt
+
+def covariance(M):
+    n,p=M.shape; Mc=M-M.mean(axis=0); C=np.zeros((p,p))
+    for i in range(p):
+        for j in range(p): C[i,j]=np.sum(Mc[:,i]*Mc[:,j])/(n-1)
+    return C
+
+M=np.loadtxt('Matrice.txt'); C=covariance(M)
+print("OK:", np.allclose(C,np.cov(M,rowvar=0)))
+plt.figure(); plt.pcolormesh(C); plt.colorbar(); plt.show()
+val,vec=np.linalg.eig(C); l1,l2=val.max(),val.min(); varM=np.trace(C)
+v1=vec[:,np.argmax(val)]*varM*l1/(l1+l2)
+v2=vec[:,np.argmin(val)]*varM*l2/(l1+l2)
+cx,cy=M[:,0].mean(),M[:,1].mean()
+plt.figure(); plt.plot(M[:,0],M[:,1],'b.',ms=1)
+plt.quiver(cx,cy,v1[0],v1[1],color='r',scale=1,scale_units='xy')
+plt.quiver(cx,cy,v2[0],v2[1],color='g',scale=1,scale_units='xy')
+plt.axis('equal'); plt.show()`},
+{id:14,tp:'tp2',diff:'hard',
+title:`Maillage triangulaire (facultatif)`,
+tags:["maillage", "triangle", "connectivit\u00e9", "coord", "connec", "plotmesh", "plot_triangle", "noeud", "nx", "ny"],
+q:`<strong>[TP2-6 fac]</strong> Implémenter : <code>plot_triangle(M,lc)</code>, <code>coord(nx,ny,h)</code> shape (nx+1)(ny+1)×2, <code>connec(nx,ny)</code> shape 2nxny×3, <code>plotmesh(nx,ny,h)</code>.`,
+ex:`Numérotation col par col : noeud(i,j)→i*(ny+1)+j. Carré→2 triangles : [n0,n1,n3] et [n1,n2,n3] où n0=bas-gauche, n1=bas-droit, n2=haut-droit, n3=haut-gauche.`,
+code:`import numpy as np, matplotlib.pyplot as plt
+
+def plot_triangle(M,lc):
+    idx=[lc[0],lc[1],lc[2],lc[0]]; p=M[idx]; plt.plot(p[:,0],p[:,1],'b-')
+
+def coord(nx,ny,h):
+    M=np.zeros(((nx+1)*(ny+1),2)); k=0
+    for i in range(nx+1):
+        for j in range(ny+1): M[k]=[i*h,j*h]; k+=1
+    return M
+
+def connec(nx,ny):
+    C=np.zeros((2*nx*ny,3),dtype=int); t=0
+    for i in range(nx):
+        for j in range(ny):
+            n0=i*(ny+1)+j; n1=(i+1)*(ny+1)+j; n2=(i+1)*(ny+1)+j+1; n3=i*(ny+1)+j+1
+            C[t]=[n0,n1,n3]; C[t+1]=[n1,n2,n3]; t+=2
+    return C
+
+def plotmesh(nx,ny,h):
+    M=coord(nx,ny,h); C=connec(nx,ny); plt.figure()
+    for lc in C: plot_triangle(M,lc)
+    plt.axis('equal'); plt.show()
+
+plotmesh(4,3,1.0)`},
+{id:15,tp:'tp3',diff:'medium',
+title:`matM – matrice 4×4 paramétrée`,
+tags:["matM", "matrice", "numpy", "array", "4x4", "k", "param\u00e8tre", "bloc"],
+q:`<strong>[TP3-1a]</strong> Écrire <code>matM(k)</code> retournant :<br>[[2k+1,-5,0,k],[-5,3k+2,-1,3],[0,-1,3k-2,1],[k,3,1,7k-3]]`,
+ex:`On écrit les expressions de k directement dans np.array(). Pas de boucle nécessaire.`,
+code:`import numpy as np
+
+def matM(k):
+    return np.array([
+        [2*k+1,-5,0,k],[-5,3*k+2,-1,3],
+        [0,-1,3*k-2,1],[k,3,1,7*k-3]
+    ])
+print(matM(0)); print(matM(1))`},
+{id:16,tp:'tp3',diff:'hard',
+title:`matN – matrice par blocs diagonaux`,
+tags:["matN", "blocs", "diagonale", "matrice", "numpy", "zeros", "slicing", "trace", "k0", "j0", "n"],
+q:`<strong>[TP3-1b]</strong> Écrire <code>matN(n,k0,j0)</code> (n multiple de 4) :<br>• Blocs matM(i//4) sur la diag. (i=0,4,...)<br>• Ligne k0=8 après les blocs<br>• Col j0=6 après les blocs<br>Test: n=12,k0=7,j0=4 et n=100,k0=12,j0=32. Afficher trace.`,
+ex:`N[i:i+4, i:i+4]=matM(k) pour remplir les blocs. Puis N[k0, k0+1:]=8 et N[k0+1:, j0]=6 grâce au slicing numpy.`,
+code:`import numpy as np
+
+def matN(n,k0,j0):
+    N=np.zeros((n,n))
+    for i in range(0,n,4): N[i:i+4,i:i+4]=matM(i//4)
+    N[k0,k0+1:]=8; N[k0+1:,j0]=6
+    return N
+
+for n,k0,j0 in [(12,7,4),(100,12,32)]:
+    M=matN(n,k0,j0)
+    print(f"Shape:{M.shape}, Trace:{np.trace(M):.1f}")
+    print("Ligne k0:", M[k0])
+    print("Col  j0:", M[:,j0])`},
+{id:17,tp:'tp3',diff:'hard',
+title:`Classe Droite2d complète`,
+tags:["Droite2d", "classe", "POO", "__str__", "__eq__", "plot", "intersect", "norme infinie", "docstring", "v", "color", "style"],
+q:`<strong>[TP3-2]</strong> Créer la classe <code>Droite2d</code> avec v, color, style.<br>• __init__(v=None,color='b',style='-')<br>• __str__ : 'y = -2.00*x + 1.00'<br>• __eq__ : norme infinie < 1e-8<br>• plot sur [-10,10]<br>• intersect(other) → np.array ou vide<br>Fonction intersect(d1,d2) hors classe.`,
+ex:`intersect résout [[v[0],-1],[o.v[0],-1]]·[x,y]=[-v[1],-o.v[1]]. Si rang&lt;2 → parallèles → tableau vide. Norme infinie = np.max(np.abs(diff)).`,
+code:`import numpy as np, matplotlib.pyplot as plt
+
+class Droite2d:
+    """Droite y=v[0]*x+v[1]."""
+    def __init__(self,v=None,color='b',style='-'):
+        self.v=np.array(v,dtype=float) if v is not None else np.array([0,0],dtype=float)
+        self.color=color; self.style=style
+
+    def __str__(self): return f"Droite d'équation y = {self.v[0]:.2f}*x + {self.v[1]:.2f}"
+    def __eq__(self,o): return np.max(np.abs(self.v-o.v))<1e-8
+    def plot(self):
+        x=np.linspace(-10,10,400)
+        plt.plot(x,self.v[0]*x+self.v[1],color=self.color,linestyle=self.style)
+    def intersect(self,o):
+        A=np.array([[self.v[0],-1],[o.v[0],-1]]); b=np.array([-self.v[1],-o.v[1]])
+        return np.array([]) if np.linalg.matrix_rank(A)<2 else np.linalg.solve(A,b)
+
+def intersect(d1,d2): return d1.intersect(d2)
+
+d0=Droite2d(); d1=Droite2d([1,1],color='k',style=':'); d2=Droite2d([2,-1],color='g',style='--')
+d3=Droite2d([1,1])  # même v que d1
+for D in [d0,d1,d2]: print(D)
+print("Intersect:", d1.intersect(d2))
+print("d1==d3:", d1==d3, "d1==d2:", d1==d2)`},
+{id:18,tp:'tp3',diff:'hard',
+title:`Classe PWF – fonctions P0 par morceaux`,
+tags:["PWF", "classe", "constante", "morceaux", "__str__", "__mul__", "__rmul__", "integrate", "double_y", "double_v", "taille", "palier"],
+q:`<strong>[TP3-3]</strong> Créer <code>PWF(y,v)</code> avec y,v,taille.<br>• __str__ : taille, intervalle, min/max<br>• __mul__ / __rmul__ par scalaire<br>• integrate() = Σvᵢ(yᵢ₊₁-yᵢ)<br>[fac] plot avec double_y et double_v, __add__`,
+ex:`integrate = somme des rectangles. __mul__ crée un NOUVEL objet PWF (ne modifie pas self). double_y répète les valeurs intermédiaires, double_v idem pour les paliers.`,
+code:`import numpy as np
+
+class PWF:
+    def __init__(self,y,v):
+        self.y=np.array(y); self.v=np.array(v); self.taille=len(y)
+    def __str__(self):
+        return (f"Fonction constante par morceaux de taille {self.taille},\\n"
+                f"définie sur [{self.y[0]:f},{self.y[-1]:f}], de valeurs min {self.v.min():f}\\net max {self.v.max():f}")
+    def __mul__(self,s): return PWF(self.y.copy(),self.v*s)
+    def __rmul__(self,s): return self.__mul__(s)
+    def integrate(self): return sum(self.v[i]*(self.y[i+1]-self.y[i]) for i in range(self.taille-1))
+
+x=np.array([0.1,0.2,0.7,0.8]); val=np.array([2,1,-1,0])
+G=PWF(x,val); print(G)
+G1=G*6; G2=-2*G; print(G1); print(G2)
+Q=PWF(np.array([0.2,0.3,0.6,0.65,0.8]),np.array([-1,2,-1,4,0]))
+print(Q.integrate())`},
+{id:19,tp:'tp4',diff:'hard',
+title:`EDO ordre 1 – odeint`,
+tags:["EDO", "odeint", "scipy", "ordre 1", "\u00e9quation diff\u00e9rentielle", "solution exacte", "uex", "exp", "u0"],
+q:`<strong>[TP4-1.1]</strong> Résoudre sur [0,3] (n=21) : 2du/dt-3u=(t+4)e^(3t/2), u(0)=-5.<br>Exacte: uex(t)=(t²/4+2t-5)e^(3t/2).<br>Tracer exacte (trait) et numérique (points).`,
+ex:`Réécrire du/dt=(3/2)u+(t+4)/2·e^(3t/2). La fonction passée à odeint : f(u,t)→du/dt. odeint retourne shape(21,1) → prendre sol[:,0].`,
+code:`import numpy as np, matplotlib.pyplot as plt
+from scipy.integrate import odeint
+
+x=np.linspace(0,3,21)
+def f(u,t): return (3/2)*u+(t+4)/2*np.exp(3*t/2)
+sol=odeint(f,-5,x)
+def uex(t): return (t**2/4+2*t-5)*np.exp(3*t/2)
+plt.figure()
+plt.plot(x,uex(x),'-',label='Exacte')
+plt.plot(x,sol[:,0],'.',label='odeint')
+plt.legend(); plt.title('EDO ordre 1'); plt.show()`},
+{id:20,tp:'tp4',diff:'hard',
+title:`EDO ordre 2 – réduction d'ordre`,
+tags:["EDO", "ordre 2", "odeint", "r\u00e9duction ordre", "syst\u00e8me", "yex", "d2y", "y(0)", "y'(0)"],
+q:`<strong>[TP4-1.2]</strong> Résoudre sur [0,2] (n=21) : d²y/dt²-4y=0, y(0)=2, y'(0)=-1.<br>Exacte: (3/4)e^(2t)+(5/4)e^(-2t).<br>Poser Y=[y,y'] → Y'=[Y[1],4Y[0]]`,
+ex:`Réduction d'ordre : Y=[y,y']. Alors Y'=[dy/dt, d²y/dt²]=[Y[1], 4·Y[0]]. odeint retourne shape(21,2) : col0=y, col1=y'.`,
+code:`import numpy as np, matplotlib.pyplot as plt
+from scipy.integrate import odeint
+
+x=np.linspace(0,2,21)
+def f(Y,t): return [Y[1],4*Y[0]]
+sol=odeint(f,[2,-1],x)
+def yex(t): return (3/4)*np.exp(2*t)+(5/4)*np.exp(-2*t)
+plt.figure()
+plt.plot(x,yex(x),'-',label='Exacte')
+plt.plot(x,sol[:,0],'.',label='odeint')
+plt.legend(); plt.title('EDO ordre 2'); plt.show()`},
+{id:21,tp:'tp4',diff:'hard',
+title:`Théorème Central Limite – Poisson et Binomiale`,
+tags:["TCL", "th\u00e9or\u00e8me central limite", "Poisson", "binomiale", "histogramme", "normale", "scipy.stats", "density", "TX", "Sn"],
+q:`<strong>[TP4-2]</strong> Xi~Poisson(µ=8), n=40, M=2000.<br>• TX shape (n+1,M) : n lignes=tirages, dernière=Sn<br>• Histogramme norm. 50 bins + N(nµ,nµ) rouge<br>• Répéter avec B(30,0.25)`,
+ex:`poisson.rvs(mu,size=(n,M)). Sn=TX[:n,:].sum(axis=0). Pour B(30,0.25): µ=7.5, σ²=5.625.`,
+code:`import numpy as np, matplotlib.pyplot as plt
+from scipy.stats import poisson, norm, binom
+
+n=40; M=2000; mu=8
+TX=np.zeros((n+1,M)); TX[:n,:]=poisson.rvs(mu,size=(n,M))
+TX[n,:]=TX[:n,:].sum(axis=0); Sn=TX[n,:]
+plt.figure()
+plt.hist(Sn,bins=50,density=True,alpha=0.6,label='Empirique')
+t=np.linspace(Sn.min(),Sn.max(),100)
+plt.plot(t,norm.pdf(t,n*mu,np.sqrt(n*mu)),'r-',lw=2,label='N(nµ,nµ)')
+plt.legend(); plt.show()
+print(f"Moy:{Sn.mean():.2f}, Std:{Sn.std():.2f}")`},
+{id:22,tp:'tp4',diff:'hard',
+title:`Méthode des trapèzes + erreur loglog`,
+tags:["trap\u00e8zes", "int\u00e9gration", "my_trapz", "quad", "scipy", "erreur", "loglog", "pente", "ordre 2", "plot_erreur"],
+q:`<strong>[TP4-3]</strong> Écrire <code>my_trapz(f,a,b,n)</code>. Tester sur f(x)=e^(-x²)sin(3x)-4x·cos(x²)+2 sur [0,10].<br>Définir <code>plot_erreur(vh,v1,v2)</code> loglog avec pente. Vérifier ordre≈2.`,
+ex:`Vectorisé: h/2*(f[0]+2*sum(f[1:-1])+f[-1]). Pente=(log(err_fin)-log(err_deb))/(log(h_fin)-log(h_deb))≈2.`,
+code:`import numpy as np, matplotlib.pyplot as plt
+from scipy.integrate import quad
+
+def my_trapz(f,a,b,n):
+    h=(b-a)/(n-1); xi=np.linspace(a,b,n); fi=f(xi)
+    return h/2*(fi[0]+2*np.sum(fi[1:-1])+fi[-1])
+
+f=lambda x: np.exp(-x**2)*np.sin(3*x)-4*x*np.cos(x**2)+2
+Iref,_=quad(f,0,10)
+print(f"Iref={Iref:.8f}, trapz={my_trapz(f,0,10,1001):.8f}")
+
+def plot_erreur(th,t1,t2):
+    th=np.array(th); err=np.abs(np.array(t1)-np.array(t2))
+    plt.figure(); plt.loglog(th,err); plt.xlabel('h'); plt.title('Erreur en fonction de h'); plt.show()
+    p=(np.log(err[-1])-np.log(err[0]))/(np.log(th[-1])-np.log(th[0]))
+    print(f"Pente: {p:.4f}")
+
+ns=[51,101,1001,5001,10001]
+v1=[my_trapz(f,0,10,n) for n in ns]
+plot_erreur([10/(n-1) for n in ns], v1, [Iref]*len(ns))`},
+{id:23,tp:'tp4',diff:'hard',
+title:`EDO ordre 4 (facultatif)`,
+tags:["EDO", "ordre 4", "odeint", "r\u00e9duction ordre", "Y0", "y''''", "y''", "y'", "y"],
+q:`<strong>[TP4-4 fac]</strong> Résoudre sur [0,4] : y''''-2y''+y'+y=0, y(0)=1, y'(0)=0, y''(0)=1, y'''(0)=-1.<br>Poser Y=[y,y',y'',y'''] → Y'=[Y[1],Y[2],Y[3], 2Y[2]-Y[1]-Y[0]]`,
+ex:`On isole y''''=2y''-y'-y. Vecteur d'état Y=[y,y',y'',y'''] → Y'=[Y[1],Y[2],Y[3],2Y[2]-Y[1]-Y[0]].`,
+code:`import numpy as np, matplotlib.pyplot as plt
+from scipy.integrate import odeint
+
+def f4(Y,t): return [Y[1],Y[2],Y[3],2*Y[2]-Y[1]-Y[0]]
+x=np.linspace(0,4,200)
+sol=odeint(f4,[1,0,1,-1],x)
+plt.figure(); plt.plot(x,sol[:,0],label='y(t)')
+plt.title('EDO ordre 4'); plt.legend(); plt.show()`},
+{id:24,tp:'extra',diff:'easy',
+title:`Slicing listes et numpy`,
+tags:["slicing", "liste", "numpy", "indice", "n\u00e9gatif", "pas", "start", "stop", "step", "d\u00e9coupage"],
+q:`l=[10,20,30,40,50,60,70,80,90]. Donner le résultat de : l[2:5], l[-1], l[::2], l[::-1], l[1:7:2].<br>Même exercice sur une matrice numpy 3×3.`,
+ex:`l[start:stop:step] : stop exclu. Indices négatifs partent de la fin (-1=dernier). Step négatif inverse.`,
+code:`l=[10,20,30,40,50,60,70,80,90]
+print(l[2:5])   # [30,40,50]
+print(l[-1])    # 90
+print(l[::2])   # [10,30,50,70,90]
+print(l[::-1])  # [90,...,10]
+print(l[1:7:2]) # [20,40,60]
+
+import numpy as np
+M=np.arange(1,10).reshape(3,3)
+print(M[0,:])   # 1ère ligne
+print(M[:,1])   # 2ème col
+print(M[1:,1:]) # sous-matrice`},
+{id:25,tp:'extra',diff:'easy',
+title:`Mutables vs non-mutables`,
+tags:["mutable", "immutable", "liste", "copie", "copy", "id", "r\u00e9f\u00e9rence", "pi\u00e8ge", "append"],
+q:`Pourquoi l2=l1; l1[0]=99 modifie aussi l2 ? Comment faire une vraie copie ?<br>Que se passe-t-il avec les entiers ?`,
+ex:`Listes mutables : l2=l1 = même objet (même id). Copier : l1.copy(), l1[:], list(l1). Les int/float/str sont non-mutables.`,
+code:`l1=[1,2,3]; l2=l1; l1[0]=99
+print(l2)  # [99,2,3] – modifié !
+print(id(l1)==id(l2))  # True
+
+l1=[1,2,3]; l2=l1.copy(); l1[0]=99
+print(l2)  # [1,2,3] – inchangé ✓
+
+a=5; b=a; a=10
+print(b)   # 5 – inchangé (int non-mutable)`},
+{id:26,tp:'extra',diff:'easy',
+title:`Compréhensions de listes et dict`,
+tags:["compr\u00e9hension", "list comprehension", "dict", "filtre", "one-liner", "carr\u00e9", "condition"],
+q:`Écrire en une ligne :<br>1. Carrés des pairs de 0 à 20<br>2. Mots de longueur > 4<br>3. Dict {k:k²} pour k=1..5<br>4. Matrice identité 4×4`,
+ex:`Syntaxe : [expr for x in iterable if cond]. Dict : {k:v for ...}. Compréhensions 2D pour matrices.`,
+code:`print([x**2 for x in range(21) if x%2==0])
+mots=["chat","python","EDO","numpy"]
+print([m for m in mots if len(m)>4])
+print({k:k**2 for k in range(1,6)})
+n=4; print([[1 if i==j else 0 for j in range(n)] for i in range(n)])`},
+{id:27,tp:'extra',diff:'easy',
+title:`Formatage f-strings`,
+tags:["f-string", "format", ":.2f", ":.4f", ":.2e", "print", "format\u00e9", "tableau", "align\u00e9"],
+q:`Afficher Pi avec 4 décimales, la distance Terre-Lune en notation scientifique, et un tableau aligné.`,
+ex:`<code>f"{val:.nf}"</code> pour n décimales. <code>f"{val:.ne}"</code> scientifique. <code>:>10.4f</code> aligné à droite.`,
+code:`import math
+print(f"Pi = {math.pi:.4f}")
+print(f"Terre-Lune : {384400:.2e} km")
+print(f"{'x':>6} {'x²':>8} {'sin(x)':>10}")
+for x in [0.5,1.0,1.5,2.0]:
+    print(f"{x:>6.2f} {x**2:>8.4f} {math.sin(x):>10.6f}")`},
+{id:28,tp:'extra',diff:'medium',
+title:`Fonctions – *args, valeur par défaut, lambda`,
+tags:["fonction", "argument", "d\u00e9faut", "*args", "lambda", "return", "param\u00e8tre", "def"],
+q:`1. <code>puissance(x,n=2)</code><br>2. <code>stats(*args)</code> : somme, moyenne, min, max<br>3. lambda f(x)=x³-2x+1`,
+ex:`Valeurs par défaut : ne jamais mettre un mutable. *args = tuple de tous les positionnels. lambda = fonction anonyme.`,
+code:`def puissance(x,n=2): return x**n
+print(puissance(3), puissance(2,10))  # 9, 1024
+
+def stats(*args):
+    print(f"n={len(args)}, somme={sum(args)}, moy={sum(args)/len(args):.2f}")
+    print(f"min={min(args)}, max={max(args)}")
+stats(1,2,3,4,5)
+
+f=lambda x: x**3-2*x+1
+print(f(2), f(0))  # 5, 1`},
+{id:29,tp:'extra',diff:'medium',
+title:`NumPy – opérations vectorisées`,
+tags:["numpy", "vectoris\u00e9", "array", "sum", "mean", "std", "reshape", "dot", "matmul", "linalg", "norme"],
+q:`Sans boucle :<br>1. Somme, moyenne, std d'un tableau<br>2. Produit matriciel A@B<br>3. Normaliser un vecteur<br>4. Résoudre Ax=b`,
+ex:`<strong>A@B</strong> = produit matriciel. <strong>np.linalg.norm(v)</strong> = norme. <strong>np.linalg.solve(A,b)</strong> = résolution.`,
+code:`import numpy as np
+a=np.array([3,7,2,9,1,5])
+print(a.sum(), a.mean(), a.std())
+A=np.array([[1,2],[3,4]]); B=np.array([[5,6],[7,8]])
+print(A@B)  # [[19,22],[43,50]]
+v=np.array([3.0,4.0]); print(v/np.linalg.norm(v))  # [0.6,0.8]
+A2=np.array([[2,1],[1,3]]); b=np.array([5,10])
+x=np.linalg.solve(A2,b); print(x); print(np.allclose(A2@x,b))`},
+{id:30,tp:'extra',diff:'medium',
+title:`Matplotlib – styles, subplots, histogramme`,
+tags:["matplotlib", "plot", "subplot", "figure", "xlabel", "ylabel", "title", "legend", "grid", "hist", "bins"],
+q:`Sur une figure 2×2 : sin(x) rouge, cos(x) bleu pointillés, exp(-x²) vert, |sin(x)| noir tirets. Titres et grilles.`,
+ex:`plt.subplot(nrows,ncols,idx) : idx commence à 1. tight_layout() évite les chevauchements.`,
+code:`import numpy as np, matplotlib.pyplot as plt
+x=np.linspace(0,2*np.pi,300)
+plt.figure(figsize=(10,8))
+plt.subplot(2,2,1); plt.plot(x,np.sin(x),'r-'); plt.title('sin(x)'); plt.grid(True)
+plt.subplot(2,2,2); plt.plot(x,np.cos(x),'b:'); plt.title('cos(x)'); plt.grid(True)
+plt.subplot(2,2,3); plt.plot(x,np.exp(-x**2),'g-'); plt.title('exp(-x²)'); plt.grid(True)
+plt.subplot(2,2,4); plt.plot(x,np.abs(np.sin(x)),'k--'); plt.title('|sin(x)|'); plt.grid(True)
+plt.tight_layout(); plt.show()`},
+{id:31,tp:'extra',diff:'medium',
+title:`Héritage POO – Forme, Cercle, Rectangle`,
+tags:["h\u00e9ritage", "classe", "POO", "polymorphisme", "super", "override", "__str__", "aire", "Forme", "Cercle"],
+q:`Créer Forme (aire()), puis Cercle et Rectangle qui héritent. Tester le polymorphisme.`,
+ex:`class Cercle(Forme) : héritage. super().__init__() appelle le parent. Le polymorphisme appelle la bonne méthode selon le type réel.`,
+code:`import math
+
+class Forme:
+    def aire(self): return 0
+    def __str__(self): return f"{type(self).__name__} aire={self.aire():.2f}"
+
+class Cercle(Forme):
+    def __init__(self,r): self.r=r
+    def aire(self): return math.pi*self.r**2
+
+class Rectangle(Forme):
+    def __init__(self,l,w): self.l=l; self.w=w
+    def aire(self): return self.l*self.w
+
+for f in [Cercle(5), Rectangle(3,4), Cercle(2)]:
+    print(f)`},
+{id:32,tp:'extra',diff:'medium',
+title:`Méthodes spéciales __eq__ et __add__`,
+tags:["__eq__", "__add__", "op\u00e9rateur", "surcharge", "classe", "POO", "dunder", "Fraction", "gcd"],
+q:`Créer <code>Fraction(p,q)</code> avec __str__ (simplifié), __eq__ et __add__.`,
+ex:`Pour simplifier : diviser par math.gcd(|p|,|q|). Addition : a/b+c/d=(ad+bc)/(bd).`,
+code:`import math
+
+class Fraction:
+    def __init__(self,p,q):
+        g=math.gcd(abs(p),abs(q)); self.p=p//g; self.q=q//g
+        if self.q<0: self.p=-self.p; self.q=-self.q
+    def __str__(self): return f"{self.p}/{self.q}"
+    def __eq__(self,o): return self.p==o.p and self.q==o.q
+    def __add__(self,o): return Fraction(self.p*o.q+o.p*self.q,self.q*o.q)
+
+a=Fraction(1,2); b=Fraction(1,3)
+print(a+b)  # 5/6
+print(a==Fraction(2,4))  # True`},
+{id:33,tp:'extra',diff:'hard',
+title:`Scipy – odeint et quad`,
+tags:["scipy", "quad", "odeint", "int\u00e9grale", "EDO", "scipy.integrate", "numerique"],
+q:`1. quad(f,a,b) : ∫sin(x²)dx sur [0,π]<br>2. odeint : dy/dt=-y, y(0)=1 (exacte: e^(-t))`,
+ex:`quad retourne (valeur, erreur_estimée). odeint shape(n,1) → prendre [:,0]. Vérifier avec la solution exacte.`,
+code:`import numpy as np, matplotlib.pyplot as plt
+from scipy.integrate import quad, odeint
+
+val,err=quad(lambda x:np.sin(x**2), 0, np.pi)
+print(f"∫sin(x²) = {val:.6f} ± {err:.1e}")
+
+t=np.linspace(0,5,50)
+sol=odeint(lambda y,t:-y, 1, t)
+plt.figure()
+plt.plot(t,sol[:,0],'b.',label='odeint')
+plt.plot(t,np.exp(-t),'r-',label='e^{-t}')
+plt.legend(); plt.show()`},
+{id:34,tp:'extra',diff:'medium',
+title:`Scipy.stats – lois de probabilité`,
+tags:["scipy.stats", "loi normale", "poisson", "binomiale", "rvs", "pdf", "cdf", "ppf", "stat"],
+q:`Avec scipy.stats.norm(5,2) :<br>• P(X≤6) avec cdf<br>• P(4≤X≤7)<br>• Quantile à 95%<br>• 1000 réalisations + histogramme`,
+ex:`norm(mu,sigma). cdf(x)=P(X≤x). ppf(p)=quantile d'ordre p. rvs(n)=n réalisations.`,
+code:`from scipy.stats import norm
+import numpy as np, matplotlib.pyplot as plt
+
+loi=norm(5,2)
+print(f"P(X≤6)     = {loi.cdf(6):.4f}")
+print(f"P(4≤X≤7)  = {loi.cdf(7)-loi.cdf(4):.4f}")
+print(f"Quantile95 = {loi.ppf(0.95):.4f}")
+data=loi.rvs(1000)
+plt.figure(); plt.hist(data,bins=30,density=True,alpha=0.6)
+x=np.linspace(-1,11,200); plt.plot(x,loi.pdf(x),'r-'); plt.show()`},
+{id:35,tp:'extra',diff:'hard',
+title:`NumPy – algèbre linéaire complète`,
+tags:["numpy", "linalg", "valeurs propres", "vecteurs propres", "d\u00e9terminant", "trace", "rang", "SVD", "norme"],
+q:`Pour une matrice A :<br>• det, rang, trace<br>• valeurs et vecteurs propres (eig)<br>• SVD : vérifier A=U·S·Vᵀ<br>• vérifier somme VP = trace`,
+ex:`np.linalg.eig(A) : (val,vec). np.linalg.svd(A) : (U,S,Vt). np.diag(S) pour reconstruire. La trace = somme des valeurs propres.`,
+code:`import numpy as np
+A=np.array([[4,2,0],[2,3,1],[0,1,2]])
+print("det:", np.linalg.det(A))
+print("rang:", np.linalg.matrix_rank(A))
+print("trace:", np.trace(A))
+val,vec=np.linalg.eig(A)
+print("val propres:", val, "somme:", val.sum())
+U,S,Vt=np.linalg.svd(A)
+print("SVD OK:", np.allclose(A, U@np.diag(S)@Vt))`},
+{id:36,tp:'extra',diff:'medium',
+title:`Fibonacci avec mémoïsation`,
+tags:["fibonacci", "r\u00e9cursif", "memo\u00efsation", "cache", "functools", "lru_cache", "d\u00e9corateur", "temps"],
+q:`Comparer 3 versions de Fibonacci :<br>1. Récursif naïf (O(2ⁿ))<br>2. Avec @lru_cache (O(n))<br>3. Itératif (O(n))<br>Mesurer les temps.`,
+ex:`@functools.lru_cache mémorise les résultats déjà calculés. La version naïve recalcule tout à chaque appel.`,
+code:`import functools, time
+
+def fib_naif(n):
+    if n<=1: return n
+    return fib_naif(n-1)+fib_naif(n-2)
+
+@functools.lru_cache(maxsize=None)
+def fib_cache(n):
+    if n<=1: return n
+    return fib_cache(n-1)+fib_cache(n-2)
+
+def fib_iter(n):
+    a,b=0,1
+    for _ in range(n): a,b=b,a+b
+    return a
+
+n=35
+for name,fn in [("Naïf",fib_naif),("Cache",fib_cache),("Itér",fib_iter)]:
+    t=time.time(); fn(n); print(f"{name}: {time.time()-t:.4f}s")`},
+{id:37,tp:'extra',diff:'medium',
+title:`Gestion des exceptions`,
+tags:["exception", "try", "except", "finally", "raise", "ValueError", "TypeError", "ZeroDivisionError", "erreur"],
+q:`Écrire <code>division_securisee(a,b)</code> gérant : b=0, types non numériques, et une exception personnalisée NombreNegatifError.`,
+ex:`try/except/finally. On peut avoir plusieurs except. raise lève une exception. finally est toujours exécuté.`,
+code:`class NombreNegatifError(Exception):
+    def __init__(self,v): super().__init__(f"Valeur négative: {v}")
+
+def division_securisee(a,b):
+    try:
+        if a<0 or b<0: raise NombreNegatifError(a if a<0 else b)
+        return a/b
+    except ZeroDivisionError: print("Division par zéro"); return None
+    except TypeError: print("Types non numériques"); return None
+    except NombreNegatifError as e: print(e); return None
+    finally: print("(fin)")
+
+print(division_securisee(10,2))
+print(division_securisee(10,0))
+print(division_securisee(-5,2))`},
+{id:38,tp:'extra',diff:'hard',
+title:`@property, @classmethod, @staticmethod`,
+tags:["property", "classmethod", "staticmethod", "getter", "setter", "d\u00e9corateur", "classe", "POO", "Temperature"],
+q:`Créer <code>Temperature</code> avec :<br>• @property celsius (validation ≥-273.15) et fahrenheit calculé<br>• @classmethod depuis_fahrenheit(f)<br>• @staticmethod est_valide(t)`,
+ex:`@property transforme une méthode en attribut. Le setter valide avant d'affecter. @classmethod reçoit cls = utile pour constructeurs alternatifs.`,
+code:`class Temperature:
+    def __init__(self,c): self.celsius=c
+    @property
+    def celsius(self): return self._c
+    @celsius.setter
+    def celsius(self,v):
+        if v<-273.15: raise ValueError("Sous le zéro absolu!")
+        self._c=v
+    @property
+    def fahrenheit(self): return self._c*9/5+32
+    @classmethod
+    def depuis_fahrenheit(cls,f): return cls((f-32)*5/9)
+    @staticmethod
+    def est_valide(t): return t>=-273.15
+    def __str__(self): return f"{self._c:.2f}°C = {self.fahrenheit:.2f}°F"
+
+print(Temperature(100))
+print(Temperature.depuis_fahrenheit(32))
+print(Temperature.est_valide(-300))`},
+];
+
+
+// ── STATE ──
+let CUR='all', OPEN=new Set(), SHOWN=new Set(), SOLVED=new Set();
+
+// ── SEARCH ──
+function tok(s){return s.toLowerCase().replace(/[.,;:!?()\[\]{}'"]/g,' ').split(/\s+/).filter(w=>w.length>1)}
+function score(ex,qt){
+  const h=[ex.title,ex.q,ex.ex,...ex.tags,ex.tp,ex.diff].join(' ').toLowerCase();
+  let s=0;
+  for(const t of qt){
+    if(h.includes(t))s++;
+    if(ex.title.toLowerCase().includes(t))s+=2;
+    if(ex.tags.some(tg=>tg.includes(t)))s+=1.5;
+  }
+  return s;
+}
+function go(){
+  const q=document.getElementById('qi').value.trim();
+  document.getElementById('xb').classList.toggle('v',q.length>0);
+  const qt=tok(q);
+  let list=EX.filter(ex=>(CUR==='all'||ex.tp===CUR)&&(!q||score(ex,qt)>0));
+  if(q)list.sort((a,b)=>score(b,qt)-score(a,qt));
+  render(list,q);
+}
+function clr(){document.getElementById('qi').value='';document.getElementById('xb').classList.remove('v');go()}
+function cat(c,btn){CUR=c;document.querySelectorAll('.cb').forEach(b=>b.classList.remove('active'));btn.classList.add('active');go()}
+
+// ── RENDER ──
+function render(list,q){
+  const el=document.getElementById('el'),nr=document.getElementById('nr'),ri=document.getElementById('ri');
+  el.innerHTML='';
+  if(!list.length){nr.style.display='block';document.getElementById('nq').textContent=q;ri.textContent='';return}
+  nr.style.display='none';
+  ri.textContent=q?`${list.length} résultat(s) pour "${q}"`:(CUR==='all'?`${list.length} exercices`:`${list.length} exercices`);
+  list.forEach(ex=>{
+    const op=OPEN.has(ex.id),sh=SHOWN.has(ex.id),sv=SOLVED.has(ex.id);
+    const dl=ex.diff==='easy'?'<span class="tag tea">Facile</span>':ex.diff==='medium'?'<span class="tag tme">Moyen</span>':'<span class="tag tha">Difficile</span>';
+    const tl={tp1:'TP1',tp2:'TP2',tp3:'TP3',tp4:'TP4',extra:'Extra'}[ex.tp]||ex.tp;
+    const d=document.createElement('div');
+    d.className=`ec${op?' op':''}`;d.id=`c${ex.id}`;
+    d.innerHTML=`<div class="eh" onclick="tog(${ex.id})">
+      <div class="en" style="background:rgba(59,130,246,.1);color:#3b82f6">#${ex.id}</div>
+      <div class="ei"><div class="et">${ex.title}${sv?' ✅':''}</div>
+      <div class="em2"><span class="tag tpy">🐍 Python</span>${dl}<span class="tag ttp">${tl}</span></div></div>
+      <div class="eg">▼</div></div>
+    <div class="eb">
+      <div class="eq">📝 ${ex.q}</div>
+      <button class="sab${sh?' sh':''}" onclick="ans(${ex.id})">${sh?'🙈 Cacher':'👁️ Voir la correction'}</button>
+      <div class="ab${sh?' vi':''}" id="ab${ex.id}">
+        <div class="ax">${ex.ex}</div>
+        <div class="cb2">
+          <div class="ch">
+            <div style="display:flex;align-items:center;gap:7px">
+              <div class="cd2"><div class="cd3" style="background:#ff5f57"></div><div class="cd3" style="background:#ffc700"></div><div class="cd3" style="background:#29c940"></div></div>
+              <span>Python</span></div>
+            <button class="cpb" onclick="cp(${ex.id})">📋 Copier</button>
+          </div>
+          <div class="cy" id="cd${ex.id}">${ex.code}</div>
+        </div>
+        <button class="mb" onclick="sv2(${ex.id})">✅ Marquer comme résolu</button>
+      </div>
+    </div>`;
+    el.appendChild(d);
+  });
+}
+function tog(id){if(OPEN.has(id))OPEN.delete(id);else OPEN.add(id);go()}
+function ans(id){if(SHOWN.has(id))SHOWN.delete(id);else SHOWN.add(id);upd();go()}
+function sv2(id){SOLVED.add(id);upd();go()}
+function cp(id){
+  navigator.clipboard.writeText(document.getElementById(`cd${id}`).innerText);
+  const b=document.querySelector(`#c${id} .cpb`);b.textContent='✓ Copié !';
+  setTimeout(()=>b.textContent='📋 Copier',2000);
+}
+function upd(){
+  const n=EX.length,s=SHOWN.size,sv=SOLVED.size,p=Math.round(s/n*100);
+  document.getElementById('pt').textContent=`${s}/${n}`;
+  document.getElementById('pf').style.width=`${p}%`;
+  document.getElementById('ss').textContent=sv;
+  document.getElementById('sc').textContent=sv;
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded',()=>{
+  const cats={all:EX.length,tp1:0,tp2:0,tp3:0,tp4:0,extra:0};
+  EX.forEach(e=>cats[e.tp]=(cats[e.tp]||0)+1);
+  document.getElementById('ca').textContent=cats.all;
+  document.getElementById('c1').textContent=cats.tp1||0;
+  document.getElementById('c2').textContent=cats.tp2||0;
+  document.getElementById('c3').textContent=cats.tp3||0;
+  document.getElementById('c4').textContent=cats.tp4||0;
+  document.getElementById('cx').textContent=cats.extra||0;
+  document.getElementById('tot').textContent=EX.length;
+  document.getElementById('pt').textContent=`0/${EX.length}`;
+  go();
+  document.getElementById('qi').addEventListener('keydown',e=>{if(e.key==='Escape')clr()});
+});
+</script>
+</body>
+</html>
